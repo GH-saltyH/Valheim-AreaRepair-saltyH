@@ -1,0 +1,7 @@
+C:\source\LocalProjects\Valheim-AreaRepair-saltyH\AreaRepair\bin\Release\net48\AreaRepair.dll
+C:\source\LocalProjects\Valheim-AreaRepair-saltyH\AreaRepair\bin\Release\net48\AreaRepair.pdb
+C:\source\LocalProjects\Valheim-AreaRepair-saltyH\AreaRepair\obj\Release\net48\AreaRepair.csproj.AssemblyReference.cache
+C:\source\LocalProjects\Valheim-AreaRepair-saltyH\AreaRepair\obj\Release\net48\AreaRepair.GeneratedMSBuildEditorConfig.editorconfig
+C:\source\LocalProjects\Valheim-AreaRepair-saltyH\AreaRepair\obj\Release\net48\AreaRepair.csproj.CoreCompileInputs.cache
+C:\source\LocalProjects\Valheim-AreaRepair-saltyH\AreaRepair\obj\Release\net48\AreaRepair.dll
+C:\source\LocalProjects\Valheim-AreaRepair-saltyH\AreaRepair\obj\Release\net48\AreaRepair.pdb

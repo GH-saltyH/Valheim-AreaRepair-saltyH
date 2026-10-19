@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- EDIT THIS PATH. Must contain valheim.exe, valheim_Data and BepInEx. -->
+    <ValheimDir>C:\Program Files (x86)\Steam\steamapps\common\Valheim</ValheimDir>
+    <!-- Change to true to copy the compiled DLL into BepInEx/plugins after build. -->
+    <InstallToValheim>false</InstallToValheim>
+  </PropertyGroup>
+</Project>

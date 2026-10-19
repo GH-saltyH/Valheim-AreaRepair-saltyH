@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>AreaRepair</AssemblyName>
+    <RootNamespace>AreaRepair</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+
+  <!-- Set ValheimDir from VS /p:ValheimDir=... or in local Directory.Build.props. -->
+  <PropertyGroup Condition="'$(ValheimDir)' == ''">
+    <ValheimDir>$(MSBuildProjectDirectory)\..\Valheim</ValheimDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="assembly_valheim">
+      <HintPath>$(ValheimDir)\valheim_Data\Managed\assembly_valheim.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(ValheimDir)\valheim_Data\Managed\assembly_utils.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(ValheimDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ValheimDir)\valheim_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ValheimDir)\valheim_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ValheimDir)\valheim_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckValheimReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(ValheimDir)\valheim_Data\Managed\assembly_valheim.dll')"
+           Text="ValheimDir is not set correctly. Edit Directory.Build.props and point ValheimDir to the Valheim installation folder." />
+    <Error Condition="!Exists('$(ValheimDir)\BepInEx\core\BepInEx.dll')"
+           Text="BepInEx 5 is missing under $(ValheimDir)\BepInEx\core." />
+  </Target>
+
+  <Target Name="CopyPluginToValheim" AfterTargets="Build" Condition="'$(InstallToValheim)' == 'true'">
+    <MakeDir Directories="$(ValheimDir)\BepInEx\plugins\AreaRepair" />
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(ValheimDir)\BepInEx\plugins\AreaRepair" />
+  </Target>
+</Project>
